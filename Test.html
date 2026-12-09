@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usability Testing — Redesign MyTelkomsel</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b1120;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e11d48;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 18px; margin: 0 0 12px; line-height: 1.35; }
+    .box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #e2e8f0;
+    }
+    .box b { display: block; margin-bottom: 4px; color: #38bdf8; }
+    .box.sc b { color: #fda4af; }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+      margin: 12px 0;
+    }
+    .check-row input { margin-top: 2px; }
+    .btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .btn-figma { background: #2563eb; color: #fff; }
+    .btn-next { background: #e11d48; color: #fff; }
+    .btn-next:disabled {
+      background: #475569;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    .btn-form { background: #10b981; color: #052e16; }
+    .url-note {
+      font-size: 12px;
+      color: #94a3b8;
+      word-break: break-all;
+      margin-top: 8px;
+    }
+    .url-note a { color: #38bdf8; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="taskBox">
+      <span class="badge" id="stepBadge">Task 1 dari 4</span>
+      <h1 id="stepTitle">Task 1</h1>
+
+      <div class="box sc">
+        <b>Skenario (Budi · Pulsa Rp0 · Kuota 50 MB)</b>
+        <span id="stepScenario"></span>
+      </div>
+
+      <div class="box">
+        <b>Tugas</b>
+        <span id="stepInstruction"></span>
+      </div>
+
+      <a id="figmaBtn" class="btn btn-figma"
+         href="https://www.figma.com/proto/PWgUgItJdnmmf2Mi3FMTyD/Redesign-MyTelkomsel?node-id=257-729&p=f&t=zJo268MQHFozWQbj-0&scaling=scale-down&content-scaling=fixed&page-id=257%3A4&starting-point-node-id=257%3A729"
+         target="_blank" rel="noopener noreferrer" onclick="markFigmaOpened()">
+        Buka Prototipe Figma →
+      </a>
+
+      <label class="check-row">
+        <input id="doneCheck" type="checkbox" onchange="updateNextButton()" />
+        <span>Saya sudah mencoba dan menyelesaikan tugas ini di prototipe Figma.</span>
+      </label>
+
+      <button id="nextTaskBtn" class="btn btn-next" type="button" disabled onclick="nextStep()">
+        Tunggu 10d untuk lanjut...
+      </button>
+    </div>
+
+    <div id="finishBox" class="hidden">
+      <span class="badge" style="background:#10b981;color:#052e16;">Selesai (4/4 Task)</span>
+      <h1>Semua Task Selesai!</h1>
+      <p style="font-size:13px;line-height:1.55;color:#cbd5e1;margin:0 0 14px;">
+        Silakan isi kuesioner evaluasi pada Google Form berikut:
+      </p>
+
+      <a class="btn btn-form" href="https://forms.gle/sUhpa7KAm8cPfTdQ6" target="_blank" rel="noopener noreferrer">
+        Buka Kuesioner Google Form →
+      </a>
+
+      <div class="url-note">
+        Link Form: <a href="https://forms.gle/sUhpa7KAm8cPfTdQ6" target="_blank" rel="noopener noreferrer">https://forms.gle/sUhpa7KAm8cPfTdQ6</a>
+      </div>
+
+      <button class="btn" style="background:#334155;color:#fff;margin-top:12px;" type="button" onclick="resetStep()">
+        Ulangi dari Task 1
+      </button>
+    </div>
+  </div>
+
+  <script>
+    var MIN_SECONDS = 10; // Ubah angka ini jika ingin batas waktu minimum per task berbeda
+
+    var items = [
+      {
+        n: "Task 1",
+        b: "Task 1 dari 4",
+        t: "Task 1: Beli Paket Harian Termurah via QRIS",
+        s: "Anda adalah Budi, mahasiswa kos yang sedang mengerjakan tugas malam ini. Saldo pulsa utama Anda Rp0 dan sisa kuota utama hanya tinggal 50 MB, padahal file tugas harus segera dikirim.",
+        i: "Temukan dan beli paket kuota harian paling murah (1 GB · 1 Hari seharga Rp2.000), lalu selesaikan pembayaran menggunakan QRIS hingga muncul layar konfirmasi berhasil."
+      },
+      {
+        n: "Task 2",
+        b: "Task 2 dari 4",
+        t: "Task 2: Cek Rincian Kuota & Notifikasi",
+        s: "Setelah membeli paket, Anda ingin memastikan rincian pembagian sisa kuota utama dibandingkan kuota belajar Anda, serta memeriksa pemberitahuan terbaru.",
+        i: "Dari halaman utama (Beranda), buka rincian sisa kuota untuk melihat perbandingan Kuota Utama dan Kuota Belajar, lalu buka daftar notifikasi terbaru dan tandai semuanya sudah dibaca."
+      },
+      {
+        n: "Task 3",
+        b: "Task 3 dari 4",
+        t: "Task 3: Beli Paket Mingguan & Ganti Metode Bayar",
+        s: "Untuk menunjang aktivitas kuliah selama satu minggu ke depan, Anda membutuhkan paket kuota mingguan berkapasitas besar yang tetap hemat dan dibayar via transfer bank atau e-wallet.",
+        i: "Pilih paket kuota mingguan 10 GB · 7 Hari (Rp10.000), ubah metode pembayaran bawaan ke BNI Virtual Account (atau salah satu e-wallet), lalu selesaikan transaksi hingga konfirmasi berhasil."
+      },
+      {
+        n: "Task 4",
+        b: "Task 4 dari 4",
+        t: "Task 4: Aktivasi Paket Darurat di Akhir Bulan",
+        s: "Sudah akhir bulan, saldo pulsa utama Anda Rp0, dan koneksi internet terputus saat Anda masih membutuhkan akses jaringan sementara Anda belum sempat mengisi saldo.",
+        i: "Cari layanan bantuan darurat pada aplikasi dan aktifkan Paket Darurat 1 GB (Bayar Nanti) hingga tahap konfirmasi berhasil."
+      }
+    ];
+
+    var idx = 0;
+    var remaining = MIN_SECONDS;
+    var figmaOpened = false;
+    var timerId = null;
+
+    function markFigmaOpened() {
+      figmaOpened = true;
+      updateNextButton();
+    }
+
+    function startTimer() {
+      clearInterval(timerId);
+      remaining = MIN_SECONDS;
+      updateNextButton();
+      timerId = setInterval(function () {
+        if (remaining > 0) {
+          remaining -= 1;
+          updateNextButton();
+        } else {
+          clearInterval(timerId);
+        }
+      }, 1000);
+    }
+
+    function updateNextButton() {
+      var cur = items[idx];
+      var nxt = items[idx + 1];
+      var checked = document.getElementById("doneCheck").checked;
+      var btn = document.getElementById("nextTaskBtn");
+      var labelNext = nxt
+        ? "Selesai " + cur.n + " → Lanjut " + nxt.n
+        : "Selesai " + cur.n + " (Selesai Semua) →";
+
+      if (remaining > 0) {
+        btn.disabled = true;
+        btn.textContent = "Tunggu " + remaining + "d sebelum lanjut...";
+      } else if (!checked) {
+        btn.disabled = true;
+        btn.textContent = "Centang konfirmasi selesai dulu";
+      } else {
+        btn.disabled = false;
+        btn.textContent = labelNext;
+      }
+    }
+
+    function render() {
+      var cur = items[idx];
+      document.getElementById("stepBadge").textContent = cur.b;
+      document.getElementById("stepTitle").textContent = cur.t;
+      document.getElementById("stepScenario").textContent = cur.s;
+      document.getElementById("stepInstruction").textContent = cur.i;
+      document.getElementById("doneCheck").checked = false;
+
+      document.getElementById("taskBox").className = "";
+      document.getElementById("finishBox").className = "hidden";
+      startTimer();
+    }
+
+    function nextStep() {
+      if (remaining > 0 || !document.getElementById("doneCheck").checked) return;
+      if (idx + 1 < items.length) {
+        idx += 1;
+        render();
+      } else {
+        clearInterval(timerId);
+        document.getElementById("taskBox").className = "hidden";
+        document.getElementById("finishBox").className = "";
+      }
+    }
+
+    function resetStep() {
+      idx = 0;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
