@@ -16,7 +16,7 @@
       overflow: hidden;
     }
 
-    /* PROTOTIPE FIGMA LANGSUNG DI HALAMAN */
+    /* FIGMA LANGSUNG ADA DI DALAM HALAMAN */
     .stage {
       width: 100%;
       height: 100dvh;
@@ -29,7 +29,7 @@
       display: block;
     }
 
-    /* BAR RINGKAS DI ATAS SAAT MENGERJAKAN TASK */
+    /* BAR RINGKAS DI ATAS SAAT MENGERJAKAN */
     .top-bar {
       position: fixed;
       top: 8px;
@@ -165,7 +165,6 @@
   </style>
 </head>
 <body>
-  <!-- FIGMA LANGSUNG ADA DI DALAM HALAMAN -->
   <div class="stage">
     <iframe
       id="figmaFrame"
@@ -175,7 +174,6 @@
     </iframe>
   </div>
 
-  <!-- BAR RINGKAS DI ATAS SAAT MENGERJAKAN -->
   <div id="topBar" class="top-bar hidden">
     <div class="bar-head">
       <span class="bar-step" id="barStep">Task 1 dari 4</span>
@@ -191,7 +189,6 @@
     </button>
   </div>
 
-  <!-- POP-UP TASK 1 PER 1 -->
   <div id="popupBackdrop" class="popup-backdrop">
     <div class="popup-card">
       <span class="badge" id="popBadge">Task 1 dari 4</span>
@@ -254,105 +251,4 @@
         name: "Task 4",
         badge: "Task 4 dari 4",
         title: "Task 4: Aktivasi Paket Darurat di Akhir Bulan",
-        scenario: "Sudah akhir bulan, saldo pulsa utama Anda Rp0, dan koneksi internet terputus saat Anda masih membutuhkan akses jaringan sementara Anda belum sempat mengisi saldo.",
-        task: "Cari layanan bantuan darurat pada aplikasi dan aktifkan Paket Darurat 1 GB (Bayar Nanti) hingga tahap konfirmasi berhasil."
-      }
-    ];
-
-    var currentIdx = 0;
-    var remaining = MIN_SECONDS;
-    var timer = null;
-
-    function openPopup(idx) {
-      currentIdx = idx;
-      var item = TASKS[currentIdx];
-
-      document.getElementById("popBadge").textContent = item.badge;
-      document.getElementById("popTitle").textContent = item.title;
-      document.getElementById("popScenario").textContent = item.scenario;
-      document.getElementById("popTask").textContent = item.task;
-
-      document.getElementById("popStartBtn").classList.remove("hidden");
-      document.getElementById("popStartBtn").textContent = "Mulai " + item.name + " →";
-      document.getElementById("popFormBtn").classList.add("hidden");
-      document.getElementById("popFormFallback").classList.add("hidden");
-      document.getElementById("popRestartBtn").classList.add("hidden");
-
-      document.getElementById("topBar").classList.add("hidden");
-      document.getElementById("popupBackdrop").classList.remove("hidden");
-    }
-
-    function startTask() {
-      var item = TASKS[currentIdx];
-      document.getElementById("popupBackdrop").classList.add("hidden");
-      document.getElementById("barStep").textContent = item.badge + " — Sedang Dikerjakan";
-      document.getElementById("barTask").textContent = item.task;
-      document.getElementById("doneCheck").checked = false;
-      document.getElementById("topBar").classList.remove("hidden");
-
-      clearInterval(timer);
-      remaining = MIN_SECONDS;
-      updateBtn();
-      timer = setInterval(function () {
-        if (remaining > 0) {
-          remaining -= 1;
-          updateBtn();
-        } else {
-          clearInterval(timer);
-        }
-      }, 1000);
-    }
-
-    function updateBtn() {
-      var item = TASKS[currentIdx];
-      var nextItem = TASKS[currentIdx + 1];
-      var checked = document.getElementById("doneCheck").checked;
-      var btn = document.getElementById("barNextBtn");
-      var label = nextItem
-        ? "Selesai " + item.name + " → Lanjut " + nextItem.name
-        : "Selesai " + item.name + " (Selesai Semua) →";
-
-      if (remaining > 0) {
-        btn.disabled = true;
-        btn.textContent = "Tunggu " + remaining + "d sebelum lanjut...";
-      } else if (!checked) {
-        btn.disabled = true;
-        btn.textContent = "Centang dulu jika sudah selesai";
-      } else {
-        btn.disabled = false;
-        btn.textContent = label;
-      }
-    }
-
-    function completeTask() {
-      if (remaining > 0 || !document.getElementById("doneCheck").checked) return;
-
-      if (currentIdx + 1 < TASKS.length) {
-        openPopup(currentIdx + 1);
-      } else {
-        clearInterval(timer);
-        document.getElementById("topBar").classList.add("hidden");
-        document.getElementById("popBadge").textContent = "Selesai (4/4 Task)";
-        document.getElementById("popTitle").textContent = "Semua Task Telah Selesai!";
-        document.getElementById("popScenario").textContent =
-          "Terima kasih sudah menyelesaikan seluruh tugas pada prototipe Redesign Aplikasi MyTelkomsel.";
-        document.getElementById("popTask").textContent =
-          "Silakan lanjutkan mengisi kuesioner evaluasi pada Google Form berikut.";
-
-        document.getElementById("popStartBtn").classList.add("hidden");
-        document.getElementById("popFormBtn").classList.remove("hidden");
-        document.getElementById("popFormFallback").classList.remove("hidden");
-        document.getElementById("popRestartBtn").classList.remove("hidden");
-
-        document.getElementById("popupBackdrop").classList.remove("hidden");
-      }
-    }
-
-    function restartAll() {
-      openPopup(0);
-    }
-
-    openPopup(0);
-  </script>
-</body>
-</html>
+        scenario: "Sudah akhir bulan, saldo pulsa utama Anda Rp0, dan
