@@ -6,250 +6,353 @@
   <title>Usability Testing — Redesign MyTelkomsel</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body {
+    html, body {
       margin: 0;
-      min-height: 100vh;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
       background: #0b1120;
       color: #f8fafc;
+      overflow: hidden;
+    }
+
+    /* PROTOTIPE FIGMA LANGSUNG DI HALAMAN */
+    .stage {
+      width: 100%;
+      height: 100dvh;
+      background: #020617;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    /* BAR RINGKAS DI ATAS SAAT MENGERJAKAN TASK */
+    .top-bar {
+      position: fixed;
+      top: 8px;
+      left: 8px;
+      right: 8px;
+      z-index: 800;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid #334155;
+      border-radius: 14px;
+      padding: 8px 10px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .bar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .bar-step { font-size: 11px; font-weight: 700; color: #38bdf8; }
+    .bar-view-btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .bar-task {
+      margin: 0 0 7px;
+      font-size: 11.5px;
+      line-height: 1.35;
+      color: #e2e8f0;
+    }
+    .check-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+    }
+    .bar-next {
+      width: 100%;
+      background: #e11d48;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bar-next:disabled {
+      background: #475569;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    /* POP-UP TASK 1 PER 1 DI ATAS FIGMA */
+    .popup-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.84);
+      z-index: 999;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
     }
-    .card {
+    .popup-card {
       width: 100%;
       max-width: 420px;
+      max-height: 90dvh;
+      overflow-y: auto;
       background: #1e293b;
       border: 1px solid #334155;
       border-radius: 18px;
-      padding: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
     }
     .badge {
       display: inline-block;
       background: #e11d48;
       color: #fff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
-    h1 { font-size: 18px; margin: 0 0 12px; line-height: 1.35; }
+    h2 { margin: 0 0 10px; font-size: 17px; line-height: 1.35; }
     .box {
       background: #0f172a;
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-      font-size: 13px;
-      line-height: 1.55;
-      color: #e2e8f0;
-    }
-    .box b { display: block; margin-bottom: 4px; color: #38bdf8; }
-    .box.sc b { color: #fda4af; }
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
+      border-left: 3.5px solid #e11d48;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
       font-size: 12.5px;
-      line-height: 1.45;
+      line-height: 1.5;
       color: #cbd5e1;
-      margin: 12px 0;
     }
-    .check-row input { margin-top: 2px; }
+    .box.task { border-left-color: #38bdf8; color: #f8fafc; }
+    .box strong { display: block; font-size: 10.5px; text-transform: uppercase; margin-bottom: 3px; }
+    .box strong.sc { color: #fda4af; }
+    .box strong.tk { color: #38bdf8; }
     .btn {
-      display: block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
-      text-align: center;
       text-decoration: none;
       border: none;
       border-radius: 12px;
-      padding: 13px 14px;
+      padding: 13px 16px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      margin-bottom: 10px;
+      margin-top: 4px;
     }
-    .btn-figma { background: #2563eb; color: #fff; }
-    .btn-next { background: #e11d48; color: #fff; }
-    .btn-next:disabled {
-      background: #475569;
-      color: #94a3b8;
-      cursor: not-allowed;
-    }
+    .btn-start { background: #e11d48; color: #fff; }
     .btn-form { background: #10b981; color: #052e16; }
-    .url-note {
-      font-size: 12px;
+    .btn-restart { background: #334155; color: #fff; margin-top: 8px; font-size: 13px; padding: 11px; }
+    .fallback {
+      margin-top: 10px;
+      font-size: 11.5px;
       color: #94a3b8;
       word-break: break-all;
-      margin-top: 8px;
     }
-    .url-note a { color: #38bdf8; }
-    .hidden { display: none; }
+    .fallback a { color: #38bdf8; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <div class="card">
-    <div id="taskBox">
-      <span class="badge" id="stepBadge">Task 1 dari 4</span>
-      <h1 id="stepTitle">Task 1</h1>
+  <!-- FIGMA LANGSUNG ADA DI DALAM HALAMAN -->
+  <div class="stage">
+    <iframe
+      id="figmaFrame"
+      src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FPWgUgItJdnmmf2Mi3FMTyD%2FRedesign-MyTelkomsel%3Fnode-id%3D257-729%26p%3Df%26t%3DzJo268MQHFozWQbj-0%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D257%253A4%26starting-point-node-id%3D257%253A729"
+      allowfullscreen
+      title="Prototipe Redesign MyTelkomsel">
+    </iframe>
+  </div>
 
-      <div class="box sc">
-        <b>Skenario (Budi · Pulsa Rp0 · Kuota 50 MB)</b>
-        <span id="stepScenario"></span>
-      </div>
+  <!-- BAR RINGKAS DI ATAS SAAT MENGERJAKAN -->
+  <div id="topBar" class="top-bar hidden">
+    <div class="bar-head">
+      <span class="bar-step" id="barStep">Task 1 dari 4</span>
+      <button class="bar-view-btn" type="button" onclick="openPopup(currentIdx)">Lihat Pop-up</button>
+    </div>
+    <p class="bar-task" id="barTask"></p>
+    <label class="check-inline">
+      <input id="doneCheck" type="checkbox" onchange="updateBtn()" />
+      <span>Saya sudah mengerjakan task ini</span>
+    </label>
+    <button id="barNextBtn" class="bar-next" type="button" disabled onclick="completeTask()">
+      Tunggu 10d...
+    </button>
+  </div>
+
+  <!-- POP-UP TASK 1 PER 1 -->
+  <div id="popupBackdrop" class="popup-backdrop">
+    <div class="popup-card">
+      <span class="badge" id="popBadge">Task 1 dari 4</span>
+      <h2 id="popTitle">Task 1</h2>
 
       <div class="box">
-        <b>Tugas</b>
-        <span id="stepInstruction"></span>
+        <strong class="sc">Skenario (Budi · Pulsa Rp0 · Kuota 50 MB)</strong>
+        <span id="popScenario"></span>
       </div>
 
-      <a id="figmaBtn" class="btn btn-figma"
-         href="https://www.figma.com/proto/PWgUgItJdnmmf2Mi3FMTyD/Redesign-MyTelkomsel?node-id=257-729&p=f&t=zJo268MQHFozWQbj-0&scaling=scale-down&content-scaling=fixed&page-id=257%3A4&starting-point-node-id=257%3A729"
-         target="_blank" rel="noopener noreferrer" onclick="markFigmaOpened()">
-        Buka Prototipe Figma →
-      </a>
+      <div class="box task">
+        <strong class="tk">Tugas</strong>
+        <span id="popTask"></span>
+      </div>
 
-      <label class="check-row">
-        <input id="doneCheck" type="checkbox" onchange="updateNextButton()" />
-        <span>Saya sudah mencoba dan menyelesaikan tugas ini di prototipe Figma.</span>
-      </label>
-
-      <button id="nextTaskBtn" class="btn btn-next" type="button" disabled onclick="nextStep()">
-        Tunggu 10d untuk lanjut...
+      <button id="popStartBtn" class="btn btn-start" type="button" onclick="startTask()">
+        Mulai Task 1 →
       </button>
-    </div>
 
-    <div id="finishBox" class="hidden">
-      <span class="badge" style="background:#10b981;color:#052e16;">Selesai (4/4 Task)</span>
-      <h1>Semua Task Selesai!</h1>
-      <p style="font-size:13px;line-height:1.55;color:#cbd5e1;margin:0 0 14px;">
-        Silakan isi kuesioner evaluasi pada Google Form berikut:
-      </p>
-
-      <a class="btn btn-form" href="https://forms.gle/sUhpa7KAm8cPfTdQ6" target="_blank" rel="noopener noreferrer">
+      <a id="popFormBtn" class="btn btn-form hidden" href="https://forms.gle/sUhpa7KAm8cPfTdQ6" target="_blank" rel="noopener noreferrer">
         Buka Kuesioner Google Form →
       </a>
 
-      <div class="url-note">
+      <div id="popFormFallback" class="fallback hidden">
         Link Form: <a href="https://forms.gle/sUhpa7KAm8cPfTdQ6" target="_blank" rel="noopener noreferrer">https://forms.gle/sUhpa7KAm8cPfTdQ6</a>
       </div>
 
-      <button class="btn" style="background:#334155;color:#fff;margin-top:12px;" type="button" onclick="resetStep()">
+      <button id="popRestartBtn" class="btn btn-restart hidden" type="button" onclick="restartAll()">
         Ulangi dari Task 1
       </button>
     </div>
   </div>
 
   <script>
-    var MIN_SECONDS = 10; // Ubah angka ini jika ingin batas waktu minimum per task berbeda
+    var MIN_SECONDS = 10;
 
-    var items = [
+    var TASKS = [
       {
-        n: "Task 1",
-        b: "Task 1 dari 4",
-        t: "Task 1: Beli Paket Harian Termurah via QRIS",
-        s: "Anda adalah Budi, mahasiswa kos yang sedang mengerjakan tugas malam ini. Saldo pulsa utama Anda Rp0 dan sisa kuota utama hanya tinggal 50 MB, padahal file tugas harus segera dikirim.",
-        i: "Temukan dan beli paket kuota harian paling murah (1 GB · 1 Hari seharga Rp2.000), lalu selesaikan pembayaran menggunakan QRIS hingga muncul layar konfirmasi berhasil."
+        name: "Task 1",
+        badge: "Task 1 dari 4",
+        title: "Task 1: Beli Paket Harian Termurah via QRIS",
+        scenario: "Anda adalah Budi, mahasiswa kos yang sedang mengerjakan tugas malam ini. Saldo pulsa utama Anda Rp0 dan sisa kuota utama hanya tinggal 50 MB, padahal file tugas harus segera dikirim.",
+        task: "Temukan dan beli paket kuota harian paling murah (1 GB · 1 Hari seharga Rp2.000), lalu selesaikan pembayaran menggunakan QRIS hingga muncul layar konfirmasi berhasil."
       },
       {
-        n: "Task 2",
-        b: "Task 2 dari 4",
-        t: "Task 2: Cek Rincian Kuota & Notifikasi",
-        s: "Setelah membeli paket, Anda ingin memastikan rincian pembagian sisa kuota utama dibandingkan kuota belajar Anda, serta memeriksa pemberitahuan terbaru.",
-        i: "Dari halaman utama (Beranda), buka rincian sisa kuota untuk melihat perbandingan Kuota Utama dan Kuota Belajar, lalu buka daftar notifikasi terbaru dan tandai semuanya sudah dibaca."
+        name: "Task 2",
+        badge: "Task 2 dari 4",
+        title: "Task 2: Cek Rincian Kuota & Notifikasi",
+        scenario: "Setelah membeli paket, Anda ingin memastikan rincian pembagian sisa kuota utama dibandingkan kuota belajar Anda, serta memeriksa pemberitahuan terbaru.",
+        task: "Dari halaman utama (Beranda), buka rincian sisa kuota untuk melihat perbandingan Kuota Utama dan Kuota Belajar, lalu buka daftar notifikasi terbaru dan tandai semuanya sudah dibaca."
       },
       {
-        n: "Task 3",
-        b: "Task 3 dari 4",
-        t: "Task 3: Beli Paket Mingguan & Ganti Metode Bayar",
-        s: "Untuk menunjang aktivitas kuliah selama satu minggu ke depan, Anda membutuhkan paket kuota mingguan berkapasitas besar yang tetap hemat dan dibayar via transfer bank atau e-wallet.",
-        i: "Pilih paket kuota mingguan 10 GB · 7 Hari (Rp10.000), ubah metode pembayaran bawaan ke BNI Virtual Account (atau salah satu e-wallet), lalu selesaikan transaksi hingga konfirmasi berhasil."
+        name: "Task 3",
+        badge: "Task 3 dari 4",
+        title: "Task 3: Beli Paket Mingguan & Ganti Metode Bayar",
+        scenario: "Untuk menunjang aktivitas kuliah selama satu minggu ke depan, Anda membutuhkan paket kuota mingguan berkapasitas besar yang tetap hemat dan dibayar via transfer bank atau e-wallet.",
+        task: "Pilih paket kuota mingguan 10 GB · 7 Hari (Rp10.000), ubah metode pembayaran bawaan ke BNI Virtual Account (atau salah satu e-wallet), lalu selesaikan transaksi hingga konfirmasi berhasil."
       },
       {
-        n: "Task 4",
-        b: "Task 4 dari 4",
-        t: "Task 4: Aktivasi Paket Darurat di Akhir Bulan",
-        s: "Sudah akhir bulan, saldo pulsa utama Anda Rp0, dan koneksi internet terputus saat Anda masih membutuhkan akses jaringan sementara Anda belum sempat mengisi saldo.",
-        i: "Cari layanan bantuan darurat pada aplikasi dan aktifkan Paket Darurat 1 GB (Bayar Nanti) hingga tahap konfirmasi berhasil."
+        name: "Task 4",
+        badge: "Task 4 dari 4",
+        title: "Task 4: Aktivasi Paket Darurat di Akhir Bulan",
+        scenario: "Sudah akhir bulan, saldo pulsa utama Anda Rp0, dan koneksi internet terputus saat Anda masih membutuhkan akses jaringan sementara Anda belum sempat mengisi saldo.",
+        task: "Cari layanan bantuan darurat pada aplikasi dan aktifkan Paket Darurat 1 GB (Bayar Nanti) hingga tahap konfirmasi berhasil."
       }
     ];
 
-    var idx = 0;
+    var currentIdx = 0;
     var remaining = MIN_SECONDS;
-    var figmaOpened = false;
-    var timerId = null;
+    var timer = null;
 
-    function markFigmaOpened() {
-      figmaOpened = true;
-      updateNextButton();
+    function openPopup(idx) {
+      currentIdx = idx;
+      var item = TASKS[currentIdx];
+
+      document.getElementById("popBadge").textContent = item.badge;
+      document.getElementById("popTitle").textContent = item.title;
+      document.getElementById("popScenario").textContent = item.scenario;
+      document.getElementById("popTask").textContent = item.task;
+
+      document.getElementById("popStartBtn").classList.remove("hidden");
+      document.getElementById("popStartBtn").textContent = "Mulai " + item.name + " →";
+      document.getElementById("popFormBtn").classList.add("hidden");
+      document.getElementById("popFormFallback").classList.add("hidden");
+      document.getElementById("popRestartBtn").classList.add("hidden");
+
+      document.getElementById("topBar").classList.add("hidden");
+      document.getElementById("popupBackdrop").classList.remove("hidden");
     }
 
-    function startTimer() {
-      clearInterval(timerId);
+    function startTask() {
+      var item = TASKS[currentIdx];
+      document.getElementById("popupBackdrop").classList.add("hidden");
+      document.getElementById("barStep").textContent = item.badge + " — Sedang Dikerjakan";
+      document.getElementById("barTask").textContent = item.task;
+      document.getElementById("doneCheck").checked = false;
+      document.getElementById("topBar").classList.remove("hidden");
+
+      clearInterval(timer);
       remaining = MIN_SECONDS;
-      updateNextButton();
-      timerId = setInterval(function () {
+      updateBtn();
+      timer = setInterval(function () {
         if (remaining > 0) {
           remaining -= 1;
-          updateNextButton();
+          updateBtn();
         } else {
-          clearInterval(timerId);
+          clearInterval(timer);
         }
       }, 1000);
     }
 
-    function updateNextButton() {
-      var cur = items[idx];
-      var nxt = items[idx + 1];
+    function updateBtn() {
+      var item = TASKS[currentIdx];
+      var nextItem = TASKS[currentIdx + 1];
       var checked = document.getElementById("doneCheck").checked;
-      var btn = document.getElementById("nextTaskBtn");
-      var labelNext = nxt
-        ? "Selesai " + cur.n + " → Lanjut " + nxt.n
-        : "Selesai " + cur.n + " (Selesai Semua) →";
+      var btn = document.getElementById("barNextBtn");
+      var label = nextItem
+        ? "Selesai " + item.name + " → Lanjut " + nextItem.name
+        : "Selesai " + item.name + " (Selesai Semua) →";
 
       if (remaining > 0) {
         btn.disabled = true;
         btn.textContent = "Tunggu " + remaining + "d sebelum lanjut...";
       } else if (!checked) {
         btn.disabled = true;
-        btn.textContent = "Centang konfirmasi selesai dulu";
+        btn.textContent = "Centang dulu jika sudah selesai";
       } else {
         btn.disabled = false;
-        btn.textContent = labelNext;
+        btn.textContent = label;
       }
     }
 
-    function render() {
-      var cur = items[idx];
-      document.getElementById("stepBadge").textContent = cur.b;
-      document.getElementById("stepTitle").textContent = cur.t;
-      document.getElementById("stepScenario").textContent = cur.s;
-      document.getElementById("stepInstruction").textContent = cur.i;
-      document.getElementById("doneCheck").checked = false;
-
-      document.getElementById("taskBox").className = "";
-      document.getElementById("finishBox").className = "hidden";
-      startTimer();
-    }
-
-    function nextStep() {
+    function completeTask() {
       if (remaining > 0 || !document.getElementById("doneCheck").checked) return;
-      if (idx + 1 < items.length) {
-        idx += 1;
-        render();
+
+      if (currentIdx + 1 < TASKS.length) {
+        openPopup(currentIdx + 1);
       } else {
-        clearInterval(timerId);
-        document.getElementById("taskBox").className = "hidden";
-        document.getElementById("finishBox").className = "";
+        clearInterval(timer);
+        document.getElementById("topBar").classList.add("hidden");
+        document.getElementById("popBadge").textContent = "Selesai (4/4 Task)";
+        document.getElementById("popTitle").textContent = "Semua Task Telah Selesai!";
+        document.getElementById("popScenario").textContent =
+          "Terima kasih sudah menyelesaikan seluruh tugas pada prototipe Redesign Aplikasi MyTelkomsel.";
+        document.getElementById("popTask").textContent =
+          "Silakan lanjutkan mengisi kuesioner evaluasi pada Google Form berikut.";
+
+        document.getElementById("popStartBtn").classList.add("hidden");
+        document.getElementById("popFormBtn").classList.remove("hidden");
+        document.getElementById("popFormFallback").classList.remove("hidden");
+        document.getElementById("popRestartBtn").classList.remove("hidden");
+
+        document.getElementById("popupBackdrop").classList.remove("hidden");
       }
     }
 
-    function resetStep() {
-      idx = 0;
-      render();
+    function restartAll() {
+      openPopup(0);
     }
 
-    render();
+    openPopup(0);
   </script>
 </body>
 </html>
