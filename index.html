@@ -41,7 +41,6 @@
       overflow: hidden;
     }
 
-    /* AREA PROTOTIPE FIGMA */
     .stage {
       position: relative;
       width: 100%;
@@ -56,7 +55,7 @@
       display: block;
     }
 
-    /* TOMBOL KAPSUL ELEGAN SAAT POP-UP DISEMBUNYIKAN */
+    /* TOMBOL KAPSUL MENGAMBANG SAAT POP-UP DISEMBUNYIKAN */
     .icon-chip {
       position: fixed;
       top: 14px;
@@ -64,23 +63,21 @@
       z-index: 950;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
       background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(10px);
       color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
       padding: 9px 15px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.01em;
       box-shadow: 0 10px 26px rgba(2, 6, 23, 0.35);
       cursor: pointer;
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, background 0.18s ease;
     }
     .icon-chip:hover {
       background: var(--crimson-dark);
-      border-color: rgba(255, 255, 255, 0.28);
       transform: translateY(-1px);
     }
     .chip-dot {
@@ -104,25 +101,21 @@
       padding: 16px;
     }
 
-    /* KARTU MODAL UTAMA ELEGAN ALA MYTELKOMSEL */
+    /* KARTU MODAL RINGKAS TANPA SCROLL */
     .popup-card {
       width: 100%;
-      max-width: 450px;
-      max-height: 92dvh;
-      overflow-y: auto;
+      max-width: 420px;
       background: var(--surface);
       border: 1px solid rgba(226, 232, 240, 0.95);
       border-radius: 22px;
       box-shadow: 0 26px 60px rgba(2, 6, 23, 0.42);
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
-    /* HEADER GELAP BERAKSEN CRIMSON */
     .card-hero {
       background: linear-gradient(135deg, #0f172a 0%, #1e1b2e 58%, #4c0519 100%);
       color: #ffffff;
-      padding: 18px 20px 16px;
-      position: relative;
+      padding: 16px 20px 15px;
     }
 
     .popup-top {
@@ -130,21 +123,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(225, 29, 72, 0.22);
+      background: rgba(225, 29, 72, 0.24);
       color: #fecdd3;
       border: 1px solid rgba(251, 113, 133, 0.4);
       font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      padding: 4px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
       font-variant-numeric: tabular-nums;
     }
@@ -162,36 +154,32 @@
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 10px;
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       cursor: pointer;
-      transition: background 0.16s ease;
     }
     .icon-btn:hover {
       background: rgba(255, 255, 255, 0.2);
     }
 
     h2 {
-      margin: 0 0 12px;
-      font-size: 17.5px;
+      margin: 0 0 11px;
+      font-size: 17px;
       font-weight: 700;
-      line-height: 1.35;
+      line-height: 1.3;
       color: #ffffff;
-      letter-spacing: -0.01em;
     }
 
-    /* INDIKATOR PROGRESS STEPPER HALUS */
     .step-track {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .step-pill {
       height: 4px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
-      transition: background 0.25s ease;
     }
     .step-pill.active {
       background: linear-gradient(90deg, #fb7185, #e11d48);
@@ -200,126 +188,95 @@
       background: #10b981;
     }
 
-    /* STRIP PERSONA */
     .context-strip {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 11px;
-      padding: 8px 12px;
+      gap: 8px;
       font-size: 11.5px;
-      color: #e2e8f0;
+      color: #cbd5e1;
       font-variant-numeric: tabular-nums;
     }
     .context-strip strong {
       color: #ffffff;
-      font-weight: 700;
     }
 
-    /* BODY KARTU PUTIH BERSIH */
     .card-body {
-      padding: 16px 20px 20px;
+      padding: 16px 20px 18px;
     }
 
-    .box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 11px 13px;
-      margin-bottom: 10px;
-      font-size: 12.5px;
-      line-height: 1.55;
-      color: var(--charcoal);
-    }
-    .box.task {
+    .task-box {
       background: var(--rose-tint);
-      border-color: var(--rose-border);
+      border: 1px solid var(--rose-border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      font-size: 13.5px;
+      line-height: 1.55;
       color: var(--obsidian);
     }
-    .box.goal {
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      color: var(--slate);
-      font-size: 12px;
-    }
 
-    .box-label {
-      display: flex;
-      align-items: center;
-      gap: 6px;
+    .task-tag {
+      display: block;
       font-size: 10.5px;
       font-weight: 800;
       letter-spacing: 0.05em;
       text-transform: uppercase;
+      color: var(--crimson-dark);
       margin-bottom: 4px;
     }
-    .box-label.sc { color: var(--charcoal); }
-    .box-label.tk { color: var(--crimson-dark); }
-    .box-label.gl { color: #047857; }
 
     .check-row {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
+      align-items: center;
+      gap: 9px;
       font-size: 12px;
-      line-height: 1.45;
       color: var(--charcoal);
-      background: #f8fafc;
+      background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 10px 12px;
-      margin: 12px 0;
+      padding: 9px 12px;
+      margin: 10px 0 12px;
       cursor: pointer;
     }
     .check-row input {
-      margin-top: 2px;
       width: 15px;
       height: 15px;
       accent-color: var(--crimson-dark);
       cursor: pointer;
     }
 
-    /* TOMBOL AKSI */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       width: 100%;
       text-decoration: none;
       border: none;
       border-radius: 12px;
-      padding: 12px 16px;
+      padding: 11px 15px;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .btn-hide {
       background: #ffffff;
       color: var(--obsidian);
       border: 1px solid #cbd5e1;
-      margin-bottom: 4px;
       font-size: 12.5px;
-      padding: 10px 14px;
     }
     .btn-hide:hover {
       background: #f8fafc;
-      border-color: #94a3b8;
     }
-    .btn-next {
+    .btn-next, .btn-form {
       background: linear-gradient(135deg, var(--crimson) 0%, var(--maroon) 100%);
       color: #ffffff;
       box-shadow: 0 8px 20px rgba(190, 18, 60, 0.28);
       font-variant-numeric: tabular-nums;
     }
-    .btn-next:hover:not(:disabled) {
+    .btn-next:hover:not(:disabled), .btn-form:hover {
       transform: translateY(-1px);
-      box-shadow: 0 11px 24px rgba(190, 18, 60, 0.36);
     }
     .btn-next:disabled {
       background: #e2e8f0;
@@ -327,32 +284,18 @@
       box-shadow: none;
       cursor: not-allowed;
     }
-    .btn-form {
-      background: linear-gradient(135deg, var(--crimson) 0%, var(--maroon) 100%);
-      color: #ffffff;
-      box-shadow: 0 10px 24px rgba(190, 18, 60, 0.3);
-    }
-    .btn-form:hover {
-      transform: translateY(-1px);
-    }
     .btn-restart {
       background: #f8fafc;
       color: var(--charcoal);
       border: 1px solid var(--border);
-      margin-top: 9px;
+      margin-top: 8px;
       font-size: 12.5px;
-      padding: 10px 14px;
     }
-    .btn-restart:hover {
-      background: #f1f5f9;
-    }
-
     .fallback {
-      margin-top: 11px;
+      margin-top: 10px;
       font-size: 11px;
       color: var(--muted);
       word-break: break-all;
-      line-height: 1.45;
     }
     .fallback a {
       color: var(--crimson-dark);
@@ -371,25 +314,18 @@
     </iframe>
   </div>
 
-  <!-- TOMBOL IKON SAAT POP-UP DISEMBUNYIKAN -->
-  <button id="showPopupChip" class="icon-chip hidden" type="button" onclick="togglePopup(true)" aria-label="Tampilkan instruksi task">
+  <button id="showPopupChip" class="icon-chip hidden" type="button" onclick="togglePopup(true)">
     <span class="chip-dot" aria-hidden="true"></span>
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-      <line x1="7" y1="9" x2="17" y2="9"></line>
-      <line x1="7" y1="13" x2="14" y2="13"></line>
-    </svg>
     <span id="chipText">Task 1/4</span>
   </button>
 
-  <!-- POP-UP TASK BERURUTAN (SELALU MULAI DARI TASK 1 SAAT REFRESH) -->
   <div id="popupBackdrop" class="popup-backdrop">
     <div class="popup-card">
       <div class="card-hero">
         <div class="popup-top">
           <span class="badge" id="popBadge">Task 1 dari 4</span>
-          <button id="closeIconBtn" class="icon-btn" type="button" onclick="togglePopup(false)" aria-label="Sembunyikan pop-up" title="Sembunyikan pop-up">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <button id="closeIconBtn" class="icon-btn" type="button" onclick="togglePopup(false)" title="Sembunyikan">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
               <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
               <line x1="1" y1="1" x2="23" y2="23"></line>
@@ -399,7 +335,7 @@
 
         <h2 id="popTitle">Task 1</h2>
 
-        <div id="stepTrack" class="step-track" aria-hidden="true">
+        <div class="step-track" aria-hidden="true">
           <span class="step-pill active" id="step0"></span>
           <span class="step-pill" id="step1"></span>
           <span class="step-pill" id="step2"></span>
@@ -413,34 +349,24 @@
       </div>
 
       <div class="card-body">
-        <div class="box">
-          <span class="box-label sc">Situasi &amp; Skenario</span>
-          <span id="popScenario"></span>
-        </div>
-
-        <div class="box task">
-          <span class="box-label tk">Langkah yang Harus Dilakukan</span>
+        <div class="task-box">
+          <span class="task-tag" id="popTag">Skenario Tugas</span>
           <span id="popTask"></span>
-        </div>
-
-        <div id="goalBox" class="box goal">
-          <span class="box-label gl">Indikator Selesai</span>
-          <span id="popGoal"></span>
         </div>
 
         <div id="taskControls">
           <button class="btn btn-hide" type="button" onclick="togglePopup(false)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
               <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
               <line x1="1" y1="1" x2="23" y2="23"></line>
             </svg>
-            <span>Sembunyikan Pop-up &amp; Kerjakan di Prototipe</span>
+            <span>Mulai Kerjakan di Prototipe</span>
           </button>
 
           <label class="check-row">
             <input id="doneCheck" type="checkbox" onchange="updateNextBtn()" />
-            <span>Saya sudah menjalankan alur pada task ini hingga mencapai layar akhir yang diminta.</span>
+            <span>Saya sudah menyelesaikan tugas ini.</span>
           </label>
 
           <button id="nextPopupBtn" class="btn btn-next" type="button" disabled onclick="goNextPopup()">
@@ -450,15 +376,15 @@
 
         <div id="endControls" class="hidden">
           <a class="btn btn-form" href="https://docs.google.com/forms/d/e/1FAIpQLSccoH04L9H32En2s0d4qaqRmnlA1ubwgvczw4AZr7TYkJrLMg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
-            Lanjut ke Kuesioner Google Form
+            Isi Kuesioner Google Form
           </a>
 
           <div class="fallback">
-            Tautan Kuesioner: <a href="https://docs.google.com/forms/d/e/1FAIpQLSccoH04L9H32En2s0d4qaqRmnlA1ubwgvczw4AZr7TYkJrLMg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">https://docs.google.com/forms/d/e/1FAIpQLSccoH04L9H32En2s0d4qaqRmnlA1ubwgvczw4AZr7TYkJrLMg/viewform?usp=dialog</a>
+            Tautan Form: <a href="https://docs.google.com/forms/d/e/1FAIpQLSccoH04L9H32En2s0d4qaqRmnlA1ubwgvczw4AZr7TYkJrLMg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">https://docs.google.com/forms/d/e/1FAIpQLSccoH04L9H32En2s0d4qaqRmnlA1ubwgvczw4AZr7TYkJrLMg/viewform?usp=dialog</a>
           </div>
 
           <button class="btn btn-restart" type="button" onclick="restartPopups()">
-            Ulangi Pengujian dari Task 1
+            Ulangi dari Task 1
           </button>
         </div>
       </div>
@@ -468,44 +394,36 @@
   <script>
     (function () {
       var MIN_SECONDS = 10;
-      var BASE_FIGMA_EMBED = "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FPWgUgItJdnmmf2Mi3FMTyD%2FRedesign-MyTelkomsel%3Fnode-id%3D257-383%26t%3DNnMTE0qeurgDVx7B-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D257%253A4%26starting-point-node-id%3D257%253A729";
+      var BASE_FIGMA_EMBED = "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FPWgUgItJdnmmf2Mi3FMTyD%2FRedesign-MyTelkomsel%3Fnode-id%3D257-729%26t%3DNnMTE0qeurgDVx7B-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D257%253A4%26starting-point-node-id%3D257%253A729";
 
       var TASKS = [
         {
           name: "Task 1",
           short: "1/4",
           badge: "Task 1 dari 4",
-          title: "Task 1: Pembelian Paket Harian Termurah via QRIS",
-          scenario: "Anda berperan sebagai Budi, mahasiswa kos yang sedang menyelesaikan tugas kuliah pada malam hari. Pulsa utama Anda Rp0 dan sisa kuota internet hanya 50 MB, sementara berkas tugas harus segera dikirimkan.",
-          task: "Buka menu pembelian paket, pilih opsi paket harian paling ekonomis (1 GB · 1 Hari seharga Rp2.000), buka lembar checkout, lalu pilih metode pembayaran QRIS dan selesaikan proses pembayaran.",
-          goal: "Muncul layar konfirmasi pembayaran berhasil untuk paket harian 1 GB via QRIS."
+          title: "Paket Harian Termurah via QRIS",
+          task: "Kuota Anda tinggal 50 MB dan pulsa Rp0, padahal tugas kuliah harus segera dikirim. Dapatkan paket kuota harian paling murah (1 GB · 1 Hari) menggunakan pembayaran QRIS sampai transaksi berhasil."
         },
         {
           name: "Task 2",
           short: "2/4",
           badge: "Task 2 dari 4",
-          title: "Task 2: Pemeriksaan Rincian Kuota & Notifikasi",
-          scenario: "Setelah transaksi berhasil, Anda ingin memeriksa rincian sisa kuota internet aktif Anda, sekaligus mengecek notifikasi masuk agar tidak ada informasi penting yang terlewat.",
-          task: "Kembali ke halaman Beranda, buka bagian rincian sisa kuota internet untuk melihat status kuota aktif, kemudian buka halaman notifikasi dan tandai seluruh pesan sebagai sudah dibaca.",
-          goal: "Rincian sisa kuota internet telah diperiksa dan status notifikasi sudah ditandai terbaca."
+          title: "Cek Rincian Kuota & Notifikasi",
+          task: "Pastikan status rincian sisa kuota internet Anda saat ini, lalu bersihkan tanda pesan masuk pada halaman notifikasi agar semuanya berstatus sudah dibaca."
         },
         {
           name: "Task 3",
           short: "3/4",
           badge: "Task 3 dari 4",
-          title: "Task 3: Pembelian Paket Mingguan & Penggantian Metode Bayar",
-          scenario: "Untuk kebutuhan kuliah selama satu minggu ke depan, Anda memerlukan paket kuota mingguan berkapasitas lebih besar namun tetap ramah di kantong mahasiswa, serta ingin membayar melalui Virtual Account atau e-wallet.",
-          task: "Pilih paket kuota mingguan 10 GB · 7 Hari (Rp10.000), buka pilihan metode pembayaran pada lembar checkout, ganti ke BNI Virtual Account (atau salah satu e-wallet yang tersedia), lalu selesaikan pembayaran.",
-          goal: "Transaksi paket mingguan 10 GB dengan metode pembayaran yang diubah selesai hingga layar konfirmasi."
+          title: "Paket Mingguan & Ganti Metode Bayar",
+          task: "Untuk kebutuhan kuliah seminggu ke depan, beli paket mingguan 10 GB · 7 Hari dengan pembayaran non-QRIS (BNI Virtual Account atau e-wallet) hingga transaksi berhasil."
         },
         {
           name: "Task 4",
           short: "4/4",
           badge: "Task 4 dari 4",
-          title: "Task 4: Isi Pulsa & Cek Perubahan Saldo",
-          scenario: "Saldo pulsa utama Anda masih Rp0, sehingga Anda ingin melakukan isi ulang pulsa terlebih dahulu agar siap dipakai untuk kebutuhan transaksi berikutnya.",
-          task: "Buka menu Isi Pulsa, pilih salah satu nominal pulsa (misalnya Rp10.000), selesaikan alur konfirmasinya, lalu periksa kembali tampilan saldo pulsa Anda.",
-          goal: "Transaksi isi pulsa berhasil dan saldo pulsa tampil bertambah dari Rp0 sesuai nominal yang dipilih."
+          title: "Isi Ulang Pulsa",
+          task: "Saldo pulsa Anda masih Rp0. Lakukan pengisian pulsa sesuai nominal yang tersedia dan pastikan saldo pulsa Anda sudah bertambah."
         }
       ];
 
@@ -565,20 +483,17 @@
 
       window.updateNextBtn = function () {
         if (isFinished) return;
-        var item = TASKS[currentIdx];
         var nextItem = TASKS[currentIdx + 1];
         var checked = document.getElementById("doneCheck").checked;
         var btn = document.getElementById("nextPopupBtn");
-        var nextLabel = nextItem
-          ? "Selesai " + item.name + " — Lanjut ke " + nextItem.name
-          : "Selesai " + item.name + " — Buka Kuesioner";
+        var nextLabel = nextItem ? ("Lanjut ke " + nextItem.name) : "Selesai & Buka Kuesioner";
 
         if (remaining > 0) {
           btn.disabled = true;
           btn.textContent = "Tunggu " + remaining + " detik...";
         } else if (!checked) {
           btn.disabled = true;
-          btn.textContent = "Centang konfirmasi penyelesaian terlebih dahulu";
+          btn.textContent = "Centang konfirmasi selesai dulu";
         } else {
           btn.disabled = false;
           btn.textContent = nextLabel;
@@ -595,15 +510,13 @@
         badge.textContent = item.badge;
 
         document.getElementById("popTitle").textContent = item.title;
-        document.getElementById("popScenario").textContent = item.scenario;
+        document.getElementById("popTag").textContent = "Skenario Tugas";
         document.getElementById("popTask").textContent = item.task;
-        document.getElementById("popGoal").textContent = item.goal;
         document.getElementById("doneCheck").checked = false;
 
         updateStepper(idx, false);
 
         document.getElementById("contextStrip").classList.remove("hidden");
-        document.getElementById("goalBox").classList.remove("hidden");
         document.getElementById("taskControls").classList.remove("hidden");
         document.getElementById("endControls").classList.add("hidden");
         document.getElementById("closeIconBtn").classList.remove("hidden");
@@ -625,16 +538,14 @@
           badge.className = "badge done";
           badge.textContent = "Selesai (4/4 Task)";
 
-          document.getElementById("popTitle").textContent = "Seluruh Skenario Pengujian Telah Selesai";
-          document.getElementById("popScenario").textContent =
-            "Terima kasih telah menyelesaikan Task 1 hingga Task 4 pada prototipe Redesign Aplikasi MyTelkomsel.";
+          document.getElementById("popTitle").textContent = "Semua Task Selesai";
+          document.getElementById("popTag").textContent = "Langkah Terakhir";
           document.getElementById("popTask").textContent =
-            "Langkah terakhir: buka tautan Google Form di bawah ini untuk mengisi penilaian SEQ, catatan masukan, dan kuesioner SUS.";
+            "Terima kasih telah mencoba prototipe Redesign MyTelkomsel. Silakan lanjut mengisi kuesioner evaluasi pada tautan di bawah ini.";
 
           updateStepper(3, true);
 
           document.getElementById("contextStrip").classList.add("hidden");
-          document.getElementById("goalBox").classList.add("hidden");
           document.getElementById("taskControls").classList.add("hidden");
           document.getElementById("endControls").classList.remove("hidden");
           document.getElementById("closeIconBtn").classList.add("hidden");
