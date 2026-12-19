@@ -55,7 +55,7 @@
       display: block;
     }
 
-    /* TOMBOL KAPSUL MENGAMBANG SAAT POP-UP DISEMBUNYIKAN */
+    /* TOMBOL KAPSUL MENGAMBANG + TIMER NYEMPIL */
     .icon-chip {
       position: fixed;
       top: 14px;
@@ -69,9 +69,10 @@
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 999px;
-      padding: 9px 15px;
+      padding: 8px 13px;
       font-size: 12px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
       box-shadow: 0 10px 26px rgba(2, 6, 23, 0.35);
       cursor: pointer;
       transition: transform 0.18s ease, background 0.18s ease;
@@ -86,6 +87,18 @@
       border-radius: 50%;
       background: #fb7185;
       box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.25);
+    }
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fecdd3;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
     }
 
     /* BACKDROP OVERLAY */
@@ -122,8 +135,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 10px;
+    }
+
+    .top-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
     }
 
     .badge {
@@ -225,6 +244,23 @@
       margin-bottom: 4px;
     }
 
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .sum-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
+    .sum-item span { display: block; color: var(--muted); font-size: 10.5px; }
+    .sum-item strong { color: var(--obsidian); font-size: 13px; }
+
     .check-row {
       display: flex;
       align-items: center;
@@ -317,6 +353,7 @@
   <button id="showPopupChip" class="icon-chip hidden" type="button" onclick="togglePopup(true)">
     <span class="chip-dot" aria-hidden="true"></span>
     <span id="chipText">Task 1/4</span>
+    <span id="chipTimer" class="timer-pill">00:00</span>
   </button>
 
   <div id="popupBackdrop" class="popup-backdrop">
@@ -324,13 +361,16 @@
       <div class="card-hero">
         <div class="popup-top">
           <span class="badge" id="popBadge">Task 1 dari 4</span>
-          <button id="closeIconBtn" class="icon-btn" type="button" onclick="togglePopup(false)" title="Sembunyikan">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
-              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-              <line x1="1" y1="1" x2="23" y2="23"></line>
-            </svg>
-          </button>
+          <div class="top-right">
+            <span id="popTimer" class="timer-pill">00:00</span>
+            <button id="closeIconBtn" class="icon-btn" type="button" onclick="togglePopup(false)" title="Sembunyikan">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
         </div>
 
         <h2 id="popTitle">Task 1</h2>
@@ -354,6 +394,8 @@
           <span id="popTask"></span>
         </div>
 
+        <div id="summaryGrid" class="summary-grid hidden"></div>
+
         <div id="taskControls">
           <button class="btn btn-hide" type="button" onclick="togglePopup(false)">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -370,17 +412,17 @@
           </label>
 
           <button id="nextPopupBtn" class="btn btn-next" type="button" disabled onclick="goNextPopup()">
-            Tunggu 10 detik...
+            Centang selesai dulu
           </button>
         </div>
 
         <div id="endControls" class="hidden">
-          <a class="btn btn-form" href="https://docs.google.com/forms/d/e/1FAIpQLSccoH04L9H32En2s0d4qaqRmnlA1ubwgvczw4AZr7TYkJrLMg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
+          <a id="formLinkBtn" class="btn btn-form" href="https://docs.google.com/forms/d/e/1FAIpQLSe0iSP5V8_MvvvqPZ13mjtWS29uJJHH6a5k4wHTbViKL6RqQ/viewform" target="_blank" rel="noopener noreferrer">
             Isi Kuesioner Google Form
           </a>
 
           <div class="fallback">
-            Tautan Form: <a href="https://docs.google.com/forms/d/e/1FAIpQLSccoH04L9H32En2s0d4qaqRmnlA1ubwgvczw4AZr7TYkJrLMg/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">https://docs.google.com/forms/d/e/1FAIpQLSccoH04L9H32En2s0d4qaqRmnlA1ubwgvczw4AZr7TYkJrLMg/viewform?usp=dialog</a>
+            Tautan Form: <a id="formLinkText" href="https://docs.google.com/forms/d/e/1FAIpQLSe0iSP5V8_MvvvqPZ13mjtWS29uJJHH6a5k4wHTbViKL6RqQ/viewform" target="_blank" rel="noopener noreferrer">https://docs.google.com/forms/d/e/1FAIpQLSe0iSP5V8_MvvvqPZ13mjtWS29uJJHH6a5k4wHTbViKL6RqQ/viewform</a>
           </div>
 
           <button class="btn btn-restart" type="button" onclick="restartPopups()">
@@ -393,7 +435,10 @@
 
   <script>
     (function () {
-      var MIN_SECONDS = 10;
+      var GAS_WEBAPP_URL = ""; // Isi URL Web App Google Apps Script (/exec) bila sudah di-deploy
+      var FORM_BASE_URL = "https://docs.google.com/forms/d/e/1FAIpQLSe0iSP5V8_MvvvqPZ13mjtWS29uJJHH6a5k4wHTbViKL6RqQ/viewform";
+      var FORM_ENTRY_SESSION = ""; // Opsional, misal "entry.123456789"
+
       var BASE_FIGMA_EMBED = "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FPWgUgItJdnmmf2Mi3FMTyD%2FRedesign-MyTelkomsel%3Fnode-id%3D257-729%26t%3DNnMTE0qeurgDVx7B-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D257%253A4%26starting-point-node-id%3D257%253A729";
 
       var TASKS = [
@@ -428,9 +473,73 @@
       ];
 
       var currentIdx = 0;
-      var remaining = MIN_SECONDS;
-      var timer = null;
+      var taskStartMs = Date.now();
+      var elapsedSec = 0;
+      var taskDurations = [0, 0, 0, 0];
+      var popupToggleCount = 0;
+      var restartCount = 0;
+      var ticker = null;
       var isFinished = false;
+      var sessionId = "";
+
+      function newSessionId() {
+        return "UT-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6);
+      }
+
+      function fmtClock(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var mm = String(Math.floor(s / 60)).padStart(2, "0");
+        var ss = String(s % 60).padStart(2, "0");
+        return mm + ":" + ss;
+      }
+
+      function updateTimerUI() {
+        var text = fmtClock(elapsedSec);
+        document.getElementById("popTimer").textContent = text;
+        document.getElementById("chipTimer").textContent = text;
+      }
+
+      function startTaskClock() {
+        clearInterval(ticker);
+        taskStartMs = Date.now();
+        elapsedSec = 0;
+        updateTimerUI();
+        ticker = setInterval(function () {
+          elapsedSec = Math.round((Date.now() - taskStartMs) / 1000);
+          updateTimerUI();
+        }, 500);
+      }
+
+      function saveLocalRecord(record) {
+        try {
+          var key = "ut_mytelkomsel_logs";
+          var existing = JSON.parse(localStorage.getItem(key) || "[]");
+          existing.push(record);
+          localStorage.setItem(key, JSON.stringify(existing));
+        } catch (e) {}
+      }
+
+      function sendRecord(record) {
+        saveLocalRecord(record);
+        if (!GAS_WEBAPP_URL) return;
+        var body = JSON.stringify(record);
+        if (navigator.sendBeacon) {
+          navigator.sendBeacon(GAS_WEBAPP_URL, body);
+        } else {
+          fetch(GAS_WEBAPP_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: body
+          }).catch(function () {});
+        }
+      }
+
+      function getFormUrl() {
+        if (!FORM_ENTRY_SESSION) return FORM_BASE_URL;
+        var sep = FORM_BASE_URL.indexOf("?") === -1 ? "?" : "&";
+        return FORM_BASE_URL + sep + encodeURIComponent(FORM_ENTRY_SESSION) + "=" + encodeURIComponent(sessionId);
+      }
 
       function updateStepper(idx, doneAll) {
         for (var i = 0; i < 4; i++) {
@@ -445,16 +554,26 @@
         }
       }
 
-      function initFreshSession() {
-        clearInterval(timer);
+      function initFreshSession(isRestart) {
+        clearInterval(ticker);
+        if (isRestart) {
+          restartCount += 1;
+        } else {
+          restartCount = 0;
+        }
+        sessionId = newSessionId();
+        taskDurations = [0, 0, 0, 0];
+        popupToggleCount = 0;
         currentIdx = 0;
         isFinished = false;
+
         var frame = document.getElementById("figmaFrame");
         frame.src = BASE_FIGMA_EMBED + "&_r=" + Date.now();
         renderPopup(0);
       }
 
       window.togglePopup = function (show) {
+        popupToggleCount += 1;
         var backdrop = document.getElementById("popupBackdrop");
         var chip = document.getElementById("showPopupChip");
         document.getElementById("chipText").textContent = isFinished ? "Kuesioner" : ("Task " + TASKS[currentIdx].short);
@@ -467,20 +586,6 @@
         }
       };
 
-      function startTaskTimer() {
-        clearInterval(timer);
-        remaining = MIN_SECONDS;
-        window.updateNextBtn();
-        timer = setInterval(function () {
-          if (remaining > 0) {
-            remaining -= 1;
-            window.updateNextBtn();
-          } else {
-            clearInterval(timer);
-          }
-        }, 1000);
-      }
-
       window.updateNextBtn = function () {
         if (isFinished) return;
         var nextItem = TASKS[currentIdx + 1];
@@ -488,16 +593,8 @@
         var btn = document.getElementById("nextPopupBtn");
         var nextLabel = nextItem ? ("Lanjut ke " + nextItem.name) : "Selesai & Buka Kuesioner";
 
-        if (remaining > 0) {
-          btn.disabled = true;
-          btn.textContent = "Tunggu " + remaining + " detik...";
-        } else if (!checked) {
-          btn.disabled = true;
-          btn.textContent = "Centang konfirmasi selesai dulu";
-        } else {
-          btn.disabled = false;
-          btn.textContent = nextLabel;
-        }
+        btn.disabled = !checked;
+        btn.textContent = checked ? nextLabel : "Centang selesai dulu";
       };
 
       function renderPopup(idx) {
@@ -517,53 +614,106 @@
         updateStepper(idx, false);
 
         document.getElementById("contextStrip").classList.remove("hidden");
+        document.getElementById("summaryGrid").classList.add("hidden");
         document.getElementById("taskControls").classList.remove("hidden");
         document.getElementById("endControls").classList.add("hidden");
         document.getElementById("closeIconBtn").classList.remove("hidden");
+        document.getElementById("popTimer").classList.remove("hidden");
 
-        window.togglePopup(true);
-        startTaskTimer();
+        startTaskClock();
+        updateNextBtn();
+
+        document.getElementById("popupBackdrop").classList.remove("hidden");
+        document.getElementById("showPopupChip").classList.add("hidden");
       }
 
       window.goNextPopup = function () {
-        if (remaining > 0 || !document.getElementById("doneCheck").checked) return;
+        if (!document.getElementById("doneCheck").checked) return;
+
+        var sec = Math.max(0, Math.round((Date.now() - taskStartMs) / 1000));
+        taskDurations[currentIdx] = sec;
+
+        sendRecord({
+          session_id: sessionId,
+          event: "task_complete",
+          task_number: currentIdx + 1,
+          task_duration_sec: sec,
+          popup_toggle_count: popupToggleCount,
+          restart_count: restartCount,
+          viewport: window.innerWidth + "x" + window.innerHeight,
+          user_agent: navigator.userAgent
+        });
 
         if (currentIdx + 1 < TASKS.length) {
           renderPopup(currentIdx + 1);
         } else {
-          clearInterval(timer);
+          clearInterval(ticker);
           isFinished = true;
+
+          var totalSec = taskDurations.reduce(function (a, b) { return a + b; }, 0);
+          sendRecord({
+            session_id: sessionId,
+            event: "session_complete",
+            task_1_sec: taskDurations[0],
+            task_2_sec: taskDurations[1],
+            task_3_sec: taskDurations[2],
+            task_4_sec: taskDurations[3],
+            total_sec: totalSec,
+            popup_toggle_count: popupToggleCount,
+            restart_count: restartCount,
+            viewport: window.innerWidth + "x" + window.innerHeight,
+            user_agent: navigator.userAgent
+          });
+
+          var formUrl = getFormUrl();
+          document.getElementById("formLinkBtn").href = formUrl;
+          document.getElementById("formLinkText").href = formUrl;
+          document.getElementById("formLinkText").textContent = formUrl;
 
           var badge = document.getElementById("popBadge");
           badge.className = "badge done";
           badge.textContent = "Selesai (4/4 Task)";
 
           document.getElementById("popTitle").textContent = "Semua Task Selesai";
-          document.getElementById("popTag").textContent = "Langkah Terakhir";
+          document.getElementById("popTag").textContent = "Ringkasan Waktu";
           document.getElementById("popTask").textContent =
-            "Terima kasih telah mencoba prototipe Redesign MyTelkomsel. Silakan lanjut mengisi kuesioner evaluasi pada tautan di bawah ini.";
+            "ID Sesi: " + sessionId + ". Lanjutkan ke Google Form untuk mengisi evaluasi.";
+
+          document.getElementById("summaryGrid").innerHTML =
+            taskDurations.map(function (d, i) {
+              return '<div class="sum-item"><span>Task ' + (i + 1) + '</span><strong>' + fmtClock(d) + '</strong></div>';
+            }).join("");
 
           updateStepper(3, true);
 
           document.getElementById("contextStrip").classList.add("hidden");
+          document.getElementById("summaryGrid").classList.remove("hidden");
           document.getElementById("taskControls").classList.add("hidden");
           document.getElementById("endControls").classList.remove("hidden");
           document.getElementById("closeIconBtn").classList.add("hidden");
-          window.togglePopup(true);
+          document.getElementById("popTimer").classList.add("hidden");
+          document.getElementById("popupBackdrop").classList.remove("hidden");
+          document.getElementById("showPopupChip").classList.add("hidden");
         }
       };
 
       window.restartPopups = function () {
-        initFreshSession();
+        sendRecord({
+          session_id: sessionId,
+          event: "restart",
+          task_number: currentIdx + 1,
+          restart_count: restartCount + 1
+        });
+        initFreshSession(true);
       };
 
       window.addEventListener("pageshow", function (event) {
         if (event.persisted) {
-          initFreshSession();
+          initFreshSession(false);
         }
       });
 
-      initFreshSession();
+      initFreshSession(false);
     })();
   </script>
 </body>
