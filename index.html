@@ -191,8 +191,8 @@
 
     .step-track {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
       margin-bottom: 10px;
     }
     .step-pill {
@@ -257,7 +257,7 @@
 
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 7px;
       margin-bottom: 12px;
       font-variant-numeric: tabular-nums;
@@ -369,8 +369,8 @@
   </div>
 
   <button id="showPopupChip" class="icon-chip hidden" type="button" onclick="togglePopup(true)">
-    <span id="chipDot" class="chip-dot" aria-hidden="true"></span>
-    <span id="chipText">Task 1/4</span>
+    <span id="chipDot" class="chip-dot paused" aria-hidden="true"></span>
+    <span id="chipText">Task 1/6</span>
     <span id="chipTimer" class="timer-pill">00:00</span>
   </button>
 
@@ -378,7 +378,7 @@
     <div class="popup-card">
       <div class="card-hero">
         <div class="popup-top">
-          <span class="badge" id="popBadge">Task 1 dari 4</span>
+          <span class="badge" id="popBadge">Task 1 dari 6</span>
           <div class="top-right">
             <span id="popTimer" class="timer-pill">00:00</span>
             <button id="closeIconBtn" class="icon-btn" type="button" onclick="togglePopup(false)" title="Sembunyikan">
@@ -398,6 +398,8 @@
           <span class="step-pill" id="step1"></span>
           <span class="step-pill" id="step2"></span>
           <span class="step-pill" id="step3"></span>
+          <span class="step-pill" id="step4"></span>
+          <span class="step-pill" id="step5"></span>
         </div>
 
         <div id="contextStrip" class="context-strip">
@@ -434,16 +436,16 @@
         </div>
 
         <div id="endControls" class="hidden">
-          <a id="formLinkBtn" class="btn btn-form" href="https://forms.gle/yR8bpeZn9SXXu3jx9" target="_blank" rel="noopener noreferrer">
+          <a id="formLinkBtn" class="btn btn-form" href="https://forms.gle/ZcSp5suvSUHvcVsL8" target="_blank" rel="noopener noreferrer">
             Isi Kuesioner Google Form
           </a>
 
           <button id="copySummaryBtn" class="btn btn-copy" type="button" onclick="copySummary()">
-            Salin Ringkasan Waktu (untuk Form/Catatan)
+            Salin Ringkasan Waktu (untuk Catatan)
           </button>
 
           <div class="fallback">
-            Screenshot layar ini sebelum lanjut. Tautan Form: <a id="formLinkText" href="https://forms.gle/yR8bpeZn9SXXu3jx9" target="_blank" rel="noopener noreferrer">https://forms.gle/yR8bpeZn9SXXu3jx9</a>
+            Screenshot layar ini sebelum lanjut. Tautan Form: <a id="formLinkText" href="https://forms.gle/ZcSp5suvSUHvcVsL8" target="_blank" rel="noopener noreferrer">https://forms.gle/ZcSp5suvSUHvcVsL8</a>
           </div>
 
           <button class="btn btn-restart" type="button" onclick="restartPopups()">
@@ -456,46 +458,59 @@
 
   <script>
     (function () {
-      var GAS_WEBAPP_URL = "";
-      var FORM_BASE_URL = "https://forms.gle/yR8bpeZn9SXXu3jx9";
-
+      var TASK_COUNT = 6;
+      var FORM_BASE_URL = "https://forms.gle/ZcSp5suvSUHvcVsL8";
       var BASE_FIGMA_EMBED = "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FPWgUgItJdnmmf2Mi3FMTyD%2FRedesign-MyTelkomsel%3Fnode-id%3D257-729%26t%3DNnMTE0qeurgDVx7B-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D257%253A4%26starting-point-node-id%3D257%253A729";
 
       var TASKS = [
         {
           name: "Task 1",
-          short: "1/4",
-          badge: "Task 1 dari 4",
-          title: "Paket Harian Termurah via QRIS",
-          task: "Kuota Anda tinggal 50 MB dan pulsa Rp0, padahal tugas kuliah harus segera dikirim. Dapatkan paket kuota harian paling murah (1 GB · 1 Hari) menggunakan pembayaran QRIS sampai transaksi berhasil."
+          short: "1/6",
+          badge: "Task 1 dari 6",
+          title: "Rincian Kuota & Notifikasi",
+          task: "Cek rincian kuota utama (50 MB) vs kuota belajar pada prototipe, lalu tandai notifikasi sudah dibaca."
         },
         {
           name: "Task 2",
-          short: "2/4",
-          badge: "Task 2 dari 4",
-          title: "Cek Rincian Kuota & Notifikasi",
-          task: "Pastikan status rincian sisa kuota internet Anda saat ini, lalu bersihkan tanda pesan masuk pada halaman notifikasi agar semuanya berstatus sudah dibaca."
+          short: "2/6",
+          badge: "Task 2 dari 6",
+          title: "Aktifkan Kuota Darurat 1 GB",
+          task: "Dalam kondisi pulsa Rp0 dan kuota menipis, temukan dan aktifkan fitur Kuota Darurat 1 GB."
         },
         {
           name: "Task 3",
-          short: "3/4",
-          badge: "Task 3 dari 4",
-          title: "Paket Mingguan & Ganti Metode Bayar",
-          task: "Untuk kebutuhan kuliah seminggu ke depan, beli paket mingguan 10 GB · 7 Hari dengan pembayaran non-QRIS (BNI Virtual Account atau e-wallet) hingga transaksi berhasil."
+          short: "3/6",
+          badge: "Task 3 dari 6",
+          title: "Filter & Paket Harian QRIS",
+          task: "Gunakan filter paket untuk membeli paket kuota harian termurah (1 GB · 1 Hari, Rp2.000) via QRIS hingga konfirmasi sukses."
         },
         {
           name: "Task 4",
-          short: "4/4",
-          badge: "Task 4 dari 4",
+          short: "4/6",
+          badge: "Task 4 dari 6",
+          title: "Paket Mingguan & Ganti Bayar",
+          task: "Pilih paket kuota mingguan (10 GB · 7 Hari, Rp10.000) dan ganti metode bayar ke BNI Virtual Account atau E-Wallet."
+        },
+        {
+          name: "Task 5",
+          short: "5/6",
+          badge: "Task 5 dari 6",
           title: "Isi Ulang Pulsa",
-          task: "Saldo pulsa Anda masih Rp0. Lakukan pengisian pulsa sesuai nominal yang tersedia dan pastikan saldo pulsa Anda sudah bertambah."
+          task: "Buka menu Isi Pulsa, pilih nominal pulsa, dan pastikan saldo bertambah dari Rp0 hingga konfirmasi sukses."
+        },
+        {
+          name: "Task 6",
+          short: "6/6",
+          badge: "Task 6 dari 6",
+          title: "Verifikasi Kuota & Saldo Akhir",
+          task: "Kembali ke Beranda atau Rincian Kuota dan pastikan status kuota serta saldo akhir sudah terbarui."
         }
       ];
 
       var currentIdx = 0;
       var taskStartMs = null;
       var elapsedSec = 0;
-      var taskDurations = [0, 0, 0, 0];
+      var taskDurations = new Array(TASK_COUNT).fill(0);
       var timerStarted = false;
       var ticker = null;
       var isFinished = false;
@@ -571,7 +586,7 @@
       }
 
       function updateStepper(idx, doneAll) {
-        for (var i = 0; i < 4; i++) {
+        for (var i = 0; i < TASK_COUNT; i++) {
           var el = document.getElementById("step" + i);
           if (!el) continue;
           el.className = "step-pill";
@@ -586,7 +601,7 @@
       function initFreshSession() {
         clearInterval(ticker);
         sessionId = newSessionId();
-        taskDurations = [0, 0, 0, 0];
+        taskDurations = new Array(TASK_COUNT).fill(0);
         currentIdx = 0;
         isFinished = false;
 
@@ -598,10 +613,8 @@
       window.startOrHideTask = function () {
         if (!timerStarted) {
           startTaskClock();
-          togglePopup(false);
-        } else {
-          togglePopup(false);
         }
+        togglePopup(false);
       };
 
       window.togglePopup = function (show) {
@@ -685,10 +698,7 @@
             timestamp: new Date().toISOString(),
             session_id: sessionId,
             event: "session_complete",
-            task_1_sec: taskDurations[0],
-            task_2_sec: taskDurations[1],
-            task_3_sec: taskDurations[2],
-            task_4_sec: taskDurations[3],
+            task_durations_sec: taskDurations.slice(),
             total_sec: totalSec
           });
 
@@ -698,7 +708,7 @@
 
           var badge = document.getElementById("popBadge");
           badge.className = "badge done";
-          badge.textContent = "Selesai (4/4 Task)";
+          badge.textContent = "Selesai (6/6 Task)";
 
           document.getElementById("popTitle").textContent = "Semua Task Selesai";
           document.getElementById("popTag").textContent = "Ringkasan Waktu";
@@ -710,7 +720,7 @@
               return '<div class="sum-item"><span>Task ' + (i + 1) + '</span><strong>' + fmtClock(d) + '</strong></div>';
             }).join("");
 
-          updateStepper(3, true);
+          updateStepper(TASK_COUNT - 1, true);
 
           document.getElementById("startNote").classList.add("hidden");
           document.getElementById("contextStrip").classList.add("hidden");
@@ -726,20 +736,18 @@
 
       window.copySummary = function () {
         var totalSec = taskDurations.reduce(function (a, b) { return a + b; }, 0);
-        var text = [
-          "ID Sesi: " + sessionId,
-          "Task 1: " + fmtClock(taskDurations[0]),
-          "Task 2: " + fmtClock(taskDurations[1]),
-          "Task 3: " + fmtClock(taskDurations[2]),
-          "Task 4: " + fmtClock(taskDurations[3]),
-          "Total: " + fmtClock(totalSec)
-        ].join(" | ");
+        var parts = ["ID Sesi: " + sessionId];
+        for (var i = 0; i < TASK_COUNT; i++) {
+          parts.push("Task " + (i + 1) + ": " + fmtClock(taskDurations[i]));
+        }
+        parts.push("Total: " + fmtClock(totalSec));
+        var text = parts.join(" | ");
 
         var btn = document.getElementById("copySummaryBtn");
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(function () {
             btn.textContent = "Tersalin!";
-            setTimeout(function () { btn.textContent = "Salin Ringkasan Waktu (untuk Form/Catatan)"; }, 1800);
+            setTimeout(function () { btn.textContent = "Salin Ringkasan Waktu (untuk Catatan)"; }, 1800);
           }).catch(function () {});
         }
       };
