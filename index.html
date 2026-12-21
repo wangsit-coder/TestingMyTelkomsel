@@ -17,7 +17,6 @@
       --maroon: #881337;
       --obsidian: #0f172a;
       --charcoal: #1e293b;
-      --slate: #475569;
       --muted: #64748b;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
@@ -55,7 +54,6 @@
       display: block;
     }
 
-    /* TOMBOL KAPSUL MENGAMBANG + TIMER NYEMPIL */
     .icon-chip {
       position: fixed;
       top: 14px;
@@ -88,6 +86,10 @@
       background: #fb7185;
       box-shadow: 0 0 0 3px rgba(251, 113, 133, 0.25);
     }
+    .chip-dot.paused {
+      background: #facc15;
+      box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.25);
+    }
     .timer-pill {
       display: inline-flex;
       align-items: center;
@@ -101,7 +103,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* BACKDROP OVERLAY */
     .popup-backdrop {
       position: fixed;
       inset: 0;
@@ -114,7 +115,6 @@
       padding: 16px;
     }
 
-    /* KARTU MODAL RINGKAS TANPA SCROLL */
     .popup-card {
       width: 100%;
       max-width: 420px;
@@ -244,6 +244,17 @@
       margin-bottom: 4px;
     }
 
+    .status-note {
+      font-size: 11.5px;
+      color: var(--charcoal);
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      border-radius: 10px;
+      padding: 8px 11px;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -297,12 +308,19 @@
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
     .btn-hide {
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--maroon) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(190, 18, 60, 0.25);
+      font-size: 13px;
+    }
+    .btn-hide.running {
       background: #ffffff;
       color: var(--obsidian);
       border: 1px solid #cbd5e1;
+      box-shadow: none;
       font-size: 12.5px;
     }
-    .btn-hide:hover {
+    .btn-hide.running:hover {
       background: #f8fafc;
     }
     .btn-next, .btn-form {
@@ -320,7 +338,7 @@
       box-shadow: none;
       cursor: not-allowed;
     }
-    .btn-restart {
+    .btn-copy, .btn-restart {
       background: #f8fafc;
       color: var(--charcoal);
       border: 1px solid var(--border);
@@ -351,7 +369,7 @@
   </div>
 
   <button id="showPopupChip" class="icon-chip hidden" type="button" onclick="togglePopup(true)">
-    <span class="chip-dot" aria-hidden="true"></span>
+    <span id="chipDot" class="chip-dot" aria-hidden="true"></span>
     <span id="chipText">Task 1/4</span>
     <span id="chipTimer" class="timer-pill">00:00</span>
   </button>
@@ -394,16 +412,15 @@
           <span id="popTask"></span>
         </div>
 
+        <div id="startNote" class="status-note">
+          Timer <strong>belum jalan</strong>. Tunggu prototipe Figma selesai dimuat, lalu klik tombol mulai di bawah.
+        </div>
+
         <div id="summaryGrid" class="summary-grid hidden"></div>
 
         <div id="taskControls">
-          <button class="btn btn-hide" type="button" onclick="togglePopup(false)">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
-              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
-              <line x1="1" y1="1" x2="23" y2="23"></line>
-            </svg>
-            <span>Mulai Kerjakan di Prototipe</span>
+          <button id="startOrHideBtn" class="btn btn-hide" type="button" onclick="startOrHideTask()">
+            <span id="startOrHideLabel">Mulai Timer Task 1</span>
           </button>
 
           <label class="check-row">
@@ -417,12 +434,16 @@
         </div>
 
         <div id="endControls" class="hidden">
-          <a id="formLinkBtn" class="btn btn-form" href="https://forms.gle/wD9mg6eL3WFqeK3YA" target="_blank" rel="noopener noreferrer">
+          <a id="formLinkBtn" class="btn btn-form" href="https://forms.gle/yR8bpeZn9SXXu3jx9" target="_blank" rel="noopener noreferrer">
             Isi Kuesioner Google Form
           </a>
 
+          <button id="copySummaryBtn" class="btn btn-copy" type="button" onclick="copySummary()">
+            Salin Ringkasan Waktu (untuk Form/Catatan)
+          </button>
+
           <div class="fallback">
-            Tautan Form: <a id="formLinkText" href="https://forms.gle/wD9mg6eL3WFqeK3YA" target="_blank" rel="noopener noreferrer">https://forms.gle/wD9mg6eL3WFqeK3YA</a>
+            Screenshot layar ini sebelum lanjut. Tautan Form: <a id="formLinkText" href="https://forms.gle/yR8bpeZn9SXXu3jx9" target="_blank" rel="noopener noreferrer">https://forms.gle/yR8bpeZn9SXXu3jx9</a>
           </div>
 
           <button class="btn btn-restart" type="button" onclick="restartPopups()">
@@ -435,9 +456,8 @@
 
   <script>
     (function () {
-      var GAS_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzMAajOt9s4iRuYIPeMM2TWv8_crvl1Kb4KuWaL7zpE6RqiOKb0NwgtJVyEB9okeN1x-w/exec"; // Terhubung ke Web App Google Sheets Telemetry
-      var FORM_BASE_URL = "https://forms.gle/wD9mg6eL3WFqeK3YA";
-      var FORM_ENTRY_SESSION = ""; // Opsional, misal "entry.123456789"
+      var GAS_WEBAPP_URL = "";
+      var FORM_BASE_URL = "https://forms.gle/yR8bpeZn9SXXu3jx9";
 
       var BASE_FIGMA_EMBED = "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FPWgUgItJdnmmf2Mi3FMTyD%2FRedesign-MyTelkomsel%3Fnode-id%3D257-729%26t%3DNnMTE0qeurgDVx7B-1%26scaling%3Dscale-down%26content-scaling%3Dfixed%26page-id%3D257%253A4%26starting-point-node-id%3D257%253A729";
 
@@ -473,11 +493,10 @@
       ];
 
       var currentIdx = 0;
-      var taskStartMs = Date.now();
+      var taskStartMs = null;
       var elapsedSec = 0;
       var taskDurations = [0, 0, 0, 0];
-      var popupToggleCount = 0;
-      var restartCount = 0;
+      var timerStarted = false;
       var ticker = null;
       var isFinished = false;
       var sessionId = "";
@@ -499,15 +518,47 @@
         document.getElementById("chipTimer").textContent = text;
       }
 
+      function resetTaskClock() {
+        clearInterval(ticker);
+        ticker = null;
+        taskStartMs = null;
+        elapsedSec = 0;
+        timerStarted = false;
+        updateTimerUI();
+        syncStartButtonUI();
+      }
+
       function startTaskClock() {
+        if (timerStarted) return;
         clearInterval(ticker);
         taskStartMs = Date.now();
         elapsedSec = 0;
+        timerStarted = true;
         updateTimerUI();
+        syncStartButtonUI();
         ticker = setInterval(function () {
           elapsedSec = Math.round((Date.now() - taskStartMs) / 1000);
           updateTimerUI();
         }, 500);
+      }
+
+      function syncStartButtonUI() {
+        var btn = document.getElementById("startOrHideBtn");
+        var label = document.getElementById("startOrHideLabel");
+        var note = document.getElementById("startNote");
+        var dot = document.getElementById("chipDot");
+
+        if (!timerStarted) {
+          btn.className = "btn btn-hide";
+          label.textContent = "Mulai Timer " + TASKS[currentIdx].name;
+          note.classList.remove("hidden");
+          dot.classList.add("paused");
+        } else {
+          btn.className = "btn btn-hide running";
+          label.textContent = "Sembunyikan (Timer Jalan)";
+          note.classList.add("hidden");
+          dot.classList.remove("paused");
+        }
       }
 
       function saveLocalRecord(record) {
@@ -517,28 +568,6 @@
           existing.push(record);
           localStorage.setItem(key, JSON.stringify(existing));
         } catch (e) {}
-      }
-
-      function sendRecord(record) {
-        saveLocalRecord(record);
-        if (!GAS_WEBAPP_URL) return;
-        var body = JSON.stringify(record);
-        if (navigator.sendBeacon) {
-          navigator.sendBeacon(GAS_WEBAPP_URL, body);
-        } else {
-          fetch(GAS_WEBAPP_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "text/plain;charset=utf-8" },
-            body: body
-          }).catch(function () {});
-        }
-      }
-
-      function getFormUrl() {
-        if (!FORM_ENTRY_SESSION) return FORM_BASE_URL;
-        var sep = FORM_BASE_URL.indexOf("?") === -1 ? "?" : "&";
-        return FORM_BASE_URL + sep + encodeURIComponent(FORM_ENTRY_SESSION) + "=" + encodeURIComponent(sessionId);
       }
 
       function updateStepper(idx, doneAll) {
@@ -554,16 +583,10 @@
         }
       }
 
-      function initFreshSession(isRestart) {
+      function initFreshSession() {
         clearInterval(ticker);
-        if (isRestart) {
-          restartCount += 1;
-        } else {
-          restartCount = 0;
-        }
         sessionId = newSessionId();
         taskDurations = [0, 0, 0, 0];
-        popupToggleCount = 0;
         currentIdx = 0;
         isFinished = false;
 
@@ -572,11 +595,21 @@
         renderPopup(0);
       }
 
+      window.startOrHideTask = function () {
+        if (!timerStarted) {
+          startTaskClock();
+          togglePopup(false);
+        } else {
+          togglePopup(false);
+        }
+      };
+
       window.togglePopup = function (show) {
-        popupToggleCount += 1;
         var backdrop = document.getElementById("popupBackdrop");
         var chip = document.getElementById("showPopupChip");
-        document.getElementById("chipText").textContent = isFinished ? "Kuesioner" : ("Task " + TASKS[currentIdx].short);
+        document.getElementById("chipText").textContent = isFinished
+          ? "Kuesioner"
+          : ("Task " + TASKS[currentIdx].short + (timerStarted ? "" : " · Pause"));
         if (show) {
           chip.classList.add("hidden");
           backdrop.classList.remove("hidden");
@@ -620,7 +653,7 @@
         document.getElementById("closeIconBtn").classList.remove("hidden");
         document.getElementById("popTimer").classList.remove("hidden");
 
-        startTaskClock();
+        resetTaskClock();
         updateNextBtn();
 
         document.getElementById("popupBackdrop").classList.remove("hidden");
@@ -630,18 +663,15 @@
       window.goNextPopup = function () {
         if (!document.getElementById("doneCheck").checked) return;
 
-        var sec = Math.max(0, Math.round((Date.now() - taskStartMs) / 1000));
+        var sec = timerStarted && taskStartMs ? Math.max(0, Math.round((Date.now() - taskStartMs) / 1000)) : 0;
         taskDurations[currentIdx] = sec;
 
-        sendRecord({
+        saveLocalRecord({
+          timestamp: new Date().toISOString(),
           session_id: sessionId,
           event: "task_complete",
           task_number: currentIdx + 1,
-          task_duration_sec: sec,
-          popup_toggle_count: popupToggleCount,
-          restart_count: restartCount,
-          viewport: window.innerWidth + "x" + window.innerHeight,
-          user_agent: navigator.userAgent
+          task_duration_sec: sec
         });
 
         if (currentIdx + 1 < TASKS.length) {
@@ -651,24 +681,20 @@
           isFinished = true;
 
           var totalSec = taskDurations.reduce(function (a, b) { return a + b; }, 0);
-          sendRecord({
+          saveLocalRecord({
+            timestamp: new Date().toISOString(),
             session_id: sessionId,
             event: "session_complete",
             task_1_sec: taskDurations[0],
             task_2_sec: taskDurations[1],
             task_3_sec: taskDurations[2],
             task_4_sec: taskDurations[3],
-            total_sec: totalSec,
-            popup_toggle_count: popupToggleCount,
-            restart_count: restartCount,
-            viewport: window.innerWidth + "x" + window.innerHeight,
-            user_agent: navigator.userAgent
+            total_sec: totalSec
           });
 
-          var formUrl = getFormUrl();
-          document.getElementById("formLinkBtn").href = formUrl;
-          document.getElementById("formLinkText").href = formUrl;
-          document.getElementById("formLinkText").textContent = formUrl;
+          document.getElementById("formLinkBtn").href = FORM_BASE_URL;
+          document.getElementById("formLinkText").href = FORM_BASE_URL;
+          document.getElementById("formLinkText").textContent = FORM_BASE_URL;
 
           var badge = document.getElementById("popBadge");
           badge.className = "badge done";
@@ -677,7 +703,7 @@
           document.getElementById("popTitle").textContent = "Semua Task Selesai";
           document.getElementById("popTag").textContent = "Ringkasan Waktu";
           document.getElementById("popTask").textContent =
-            "ID Sesi: " + sessionId + ". Lanjutkan ke Google Form untuk mengisi evaluasi.";
+            "ID Sesi: " + sessionId + ". Screenshot layar ini sebelum mengisi Google Form.";
 
           document.getElementById("summaryGrid").innerHTML =
             taskDurations.map(function (d, i) {
@@ -686,6 +712,7 @@
 
           updateStepper(3, true);
 
+          document.getElementById("startNote").classList.add("hidden");
           document.getElementById("contextStrip").classList.add("hidden");
           document.getElementById("summaryGrid").classList.remove("hidden");
           document.getElementById("taskControls").classList.add("hidden");
@@ -697,23 +724,37 @@
         }
       };
 
+      window.copySummary = function () {
+        var totalSec = taskDurations.reduce(function (a, b) { return a + b; }, 0);
+        var text = [
+          "ID Sesi: " + sessionId,
+          "Task 1: " + fmtClock(taskDurations[0]),
+          "Task 2: " + fmtClock(taskDurations[1]),
+          "Task 3: " + fmtClock(taskDurations[2]),
+          "Task 4: " + fmtClock(taskDurations[3]),
+          "Total: " + fmtClock(totalSec)
+        ].join(" | ");
+
+        var btn = document.getElementById("copySummaryBtn");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            btn.textContent = "Tersalin!";
+            setTimeout(function () { btn.textContent = "Salin Ringkasan Waktu (untuk Form/Catatan)"; }, 1800);
+          }).catch(function () {});
+        }
+      };
+
       window.restartPopups = function () {
-        sendRecord({
-          session_id: sessionId,
-          event: "restart",
-          task_number: currentIdx + 1,
-          restart_count: restartCount + 1
-        });
-        initFreshSession(true);
+        initFreshSession();
       };
 
       window.addEventListener("pageshow", function (event) {
         if (event.persisted) {
-          initFreshSession(false);
+          initFreshSession();
         }
       });
 
-      initFreshSession(false);
+      initFreshSession();
     })();
   </script>
 </body>
